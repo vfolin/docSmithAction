@@ -152,7 +152,7 @@ jobs:
 
       - name: Generate commit history
         run: |
-          REPO_URL="https://github.com/${{ github.event.repository.name }}"
+          REPO_URL="https://github.com/${{ github.repository }}"
           echo "Hash,Author,Date,Message,CommitURL" > commit-history.csv
           git log --pretty=format:"%H,%an,%ai,%s,${REPO_URL}/commit/%H" >> commit-history.csv
 
