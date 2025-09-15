@@ -152,8 +152,9 @@ jobs:
 
       - name: Generate commit history
         run: |
-          echo "Hash,Author,Date,Message" > commit-history.csv
-          git log --pretty=format:"%H,%an,%ai,%s" >> commit-history.csv
+          REPO_URL="https://github.com/${{ github.event.repository.name }}"
+          echo "Hash,Author,Date,Message,CommitURL" > commit-history.csv
+          git log --pretty=format:"%H,%an,%ai,%s,${REPO_URL}/commit/%H" >> commit-history.csv
 
       - name: Upload commit history as artifact
         uses: actions/upload-artifact@v4
